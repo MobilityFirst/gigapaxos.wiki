@@ -1,0 +1,20 @@
+gigapaxos needs a configuration properties file with the default name `gigapaxos.properties` in the current directory or at a non-default location specified as a system property using `-DgigapaxosConfig=`. 
+
+The gigapaxos properties file minimally consists of a set of active replicas and reconfigurators and their socket addresses. Here is an example:
+```
+#CLIENT_SSL_MODE=SERVER_AUTH
+DISABLE_RECONFIGURATION=true
+
+APPLICATION=edu.umass.cs.reconfiguration.testing.NoopAppTesting
+#DEMAND_PROFILE_TYPE=edu.umass.cs.reconfiguration.reconfigurationutils.DemandProfile
+
+active.100=127.0.0.1:2000
+#active.101=127.0.0.1:2001
+#active.102=127.0.0.1:2002
+
+reconfigurator.700=127.0.0.1:3000
+#reconfigurator.700=127.0.0.1:3001
+#reconfigurator.700=127.0.0.1:3002
+```
+
+The uncommented (lines not starting with `#`) lines starting with `active` or `reconfigurator` specify the names and socket addresses of the servers. The application and reconfiguration policy classes are respectively specified using the `APPLICATION` and `DEMAND_PROFILE_TYPE` properties.
