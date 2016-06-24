@@ -1,1 +1,1 @@
-[README](https://github.com/MobilityFirst/gigapaxos/blob/master/README.md)
+[Getting Started](https://github.com/MobilityFirst/gigapaxos/wiki/Getting-Started)
