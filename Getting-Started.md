@@ -3,7 +3,7 @@ Prerequisites: `Java 1.8+`, `ant`, `bash`
 Obtaining gigapaxos
 -------------------
 
-Binary: Download the latest stable binary from `https://github.com/MobilityFirst/gigapaxos/releases`.
+Binary: Download the latest stable binary from the [releases page](https://github.com/MobilityFirst/gigapaxos/releases).
 
 Source:
 ```
