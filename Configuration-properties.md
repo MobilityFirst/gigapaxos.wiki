@@ -27,3 +27,7 @@ The uncommented (lines not starting with `#`) lines starting with `active` or `r
 - **Modification**: Some properties can not be changed after bootstrap for safety reasons. These include `APPLICATION`, `GIGAPAXOS_DATA_DIR`, the list of active and reconfigurator servers and their socket addresses, `DISABLE_CHECKPOINTING`, `DISABLE_LOGGING`, etc. Attempting to change these properties by manually editing the properties file will result in errors.
 
 - **Data directory**: The best practice is to pick a unique data directory (`GIGAPAXOS_DATA_DIR`) for each ensemble of servers described in a properties file. The safety-critical rule is that a server with the same name can not be part of two different server ensembles sharing the same data directory. If you do want to reuse the same data directory (the current directory by default) across different ensembles, it is best to ensure that all server names across all properties files are unique.
+
+- **Socket addresses**: All servers must be able to communicate with all other servers under graceful conditions. Thus, it is not possible to have some servers running on loopback and others on non-loopback addresses. The servers must allow inbound TCP communication on any non-privileged port (ports greater than 1024), not just the three ports implicitly specified in the properties file; this is because there are internal server functions that use other system selected ports.
+
+
