@@ -1,3 +1,4 @@
+### Overview
 gigapaxos needs a configuration properties file with the default name `gigapaxos.properties` in the current directory or at a non-default location specified as a system property using `-DgigapaxosConfig=`. 
 
 The gigapaxos properties file minimally consists of a set of active replicas and reconfigurators and their socket addresses. Here is an example:
@@ -18,3 +19,7 @@ reconfigurator.700=127.0.0.1:3000
 ```
 
 The uncommented (lines not starting with `#`) lines starting with `active` or `reconfigurator` specify the names and socket addresses of the servers. The application and reconfiguration policy classes are respectively specified using the `APPLICATION` and `DEMAND_PROFILE_TYPE` properties.
+
+### Constraints
+
+- _Port numbers:_The socket addresses for the servers must satisfy some constraints. If a socket address `IP:port` is used by some server, the addresses `IP:port+CLIENT_PORT_OFFSET` and IP:port+CLIENT_PORT_SSL_OFFSET` can not be used by any other server. This is because the latter two ports are respectively used by the server to service client requests without and with SSL respectively. The default values of CLIENT_PORT_OFFSET and CLIENT_PORT_SSL_OFFSET are 100 and 200 respectively and can be configured to other values using the same properties file.
