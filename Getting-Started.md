@@ -69,7 +69,7 @@ followed by the separator and its <tt> host:port</tt> information
 The <tt>APPLICATION</tt> parameter below specifies which application we will be 
 using. The default is <tt>edu.umass.cs.reconfiguration.examples.noopsimple.NoopApp</tt>,
 so uncomment the <tt>APPLICATION</tt> line below (by removing the leading <tt>#</tt>) as 
-we will be using this simpler "non-reconfigurable" <tt>NooPaxosApp</tt> application in 
+we will be using this simpler "non-reconfigurable" <tt>NoopPaxosApp</tt> application in 
 this first tutorial. A non-reconfigurable application's replicas can not be moved 
 around by gigapaxos, but a <tt>Reconfigurable</tt> application (such as <tt>NoopApp</tt>)
 replicas can.
