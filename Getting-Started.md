@@ -28,8 +28,8 @@ GigaPaxos has a simple <tt>Replicable</tt> wrapper API that can be written for a
 
 to respectively execute a request, obtain a state checkpoint, or to roll back the state of a service named `name`. GigaPaxos ensures that applications implementing the Replicable interface are also automatically reconfigurable, i.e., their replica locations are automatically changed in accordance with an application-specified policy. GigaPaxos only requires the `Replicable` wrapper to be written in Java; the application itself may be in any language. GigaPaxos works with unmodified legacy applications even if the application was originally developed as a standalone application without any fault-tolerance, consistency, or replica-coordination mechanisms.
 
-Tutorial 1: Single-machine <tt>Replicable</tt> test-drive
----------------------------------------------------------
+Tutorial 1: Single-machine <tt>Replicable</tt> test-drive: Stateless
+--------------------------------------------------------------------
 
 In this tutorial, we will learn how to use GigaPaxos' Replicable API on a single physical machine by creating virtual application server replicas listening on different ports on the loopback interface.
 
@@ -102,7 +102,13 @@ to a specific active server and verify that all requests succeed
 despite a single active failure. You can also verify that with two failures, no
 requests will succeed.
 
-Tutorial 2: Single-machine <tt>Reconfigurable</tt> test-drive
+Tutorial 2: Single-machine <tt>Replicable</tt> test-drive: Stateful
+-------------------------------------------------------------------
+
+Stateless applications (like `NoopPaxosApp` above) are generally not good candidates for employing RSM-based fault tolerance, so we will next walk through a stateful application and make it `Replicable`.
+
+
+Tutorial 3: Single-machine <tt>Reconfigurable</tt> test-drive
 -------------------------------------------------------------
 
 For this test, we will use a fresh gigapaxos install and set
