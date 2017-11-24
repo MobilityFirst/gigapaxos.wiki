@@ -31,13 +31,7 @@ to respectively execute a request, obtain a state checkpoint, or to roll back th
 Tutorial 1: Single-machine <tt>Replicable</tt> test-drive
 ---------------------------------------------------------
 
-The default gigapaxos.properties file in the top-level directory has two sets of
-entries respectively for "active" replica servers and "reconfigurator" servers. 
-Every line in the former starts with the string <tt>active.</tt> followed by a string
-that is the name of that active server (e.g., <tt>100, 101 or 102</tt> below) followed
-by the separator '=' and a <tt>host:port</tt> address listening address for that server.
-Likewise, every line in the latter starts with the string <tt>reconfigurator.</tt> 
-followed by the separator and its <tt> host:port</tt> information
+Using GigaPaxos requires a gigapaxos.properties file with the contraints described in [Configuration Properties](https://github.com/MobilityFirst/gigapaxos/wiki/Configuration-properties). The default gigapaxos.properties file `conf/gigapaxos.properties` has two sets of entries respectively for "active" replica servers and "reconfigurator" servers. Every line in the former starts with the string <tt>active.</tt> followed by a string that is the name of that active server (e.g., <tt>100, 101 or 102</tt> below) followed by the separator '=' and a <tt>host:port</tt> address listening address for that server. Likewise, every line in the latter starts with the string <tt>reconfigurator.</tt>  followed by the separator and its <tt> host:port</tt> information
 
 The <tt>APPLICATION</tt> parameter below specifies which application we will be 
 using. The default is <tt>edu.umass.cs.reconfiguration.examples.noopsimple.NoopApp</tt>,
