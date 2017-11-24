@@ -74,19 +74,11 @@ Then, start the default client as follows from the top-level directory:
 
     ./bin/gpClient.sh
 
-The client will by default use <tt>NoopPaxosAppClient</tt> if the application
-is <tt>NoopPaxosApp</tt>, and will use <tt>NoopAppClient</tt> if the application is
-the default <tt>NoopApp</tt>. As we are using the former app in this tutorial,
-running the above script will launch <tt>NoopPaxosAppClient</tt>.
+The client will by default use <tt>NoopPaxosAppClient</tt> if the application is <tt>NoopPaxosApp</tt>, and will use <tt>NoopAppClient</tt> if the application is the default <tt>NoopApp</tt>. As we are using the former app in this tutorial, running the above script will launch <tt>NoopPaxosAppClient</tt>.
 
-For any application, a default paxos group called <tt>\<app_name\>0</tt> will
-be created by the servers, so in this example, our (only) paxos group will
-be called <tt>NoopPaxosApp0</tt>. 
+For any application, a default paxos group called <tt>\<app_name\>0</tt> will be automatically created by the servers, so in this example, our (only) paxos group will be called <tt>NoopPaxosApp0</tt>. 
 
-The <tt>NoopPaxosAppClient</tt> client will simply send a few requests to the
-servers, wait for the responses, and print them on the console. The client
-is really simple and illustrates how to send callback-based requests. You
-can view its source here: 
+The <tt>NoopPaxosAppClient</tt> client will simply send a few requests to the servers, wait for the responses, and print them on the console. The client is really simple and illustrates how to send callback-based requests. You can view its source here: 
 [NoopPaxosClient.java](<https://github.com/MobilityFirst/gigapaxos/blob/master/src/edu/umass/cs/gigapaxos/examples/noop/NoopPaxosAppClient.java>)
 
 <tt>NoopPaxosApp</tt> is a trivial instantiation of <tt>Replicable</tt> 
