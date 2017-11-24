@@ -33,13 +33,7 @@ Tutorial 1: Single-machine <tt>Replicable</tt> test-drive
 
 Using GigaPaxos requires a gigapaxos.properties file with the contraints described in [Configuration Properties](https://github.com/MobilityFirst/gigapaxos/wiki/Configuration-properties). The default gigapaxos.properties file `conf/gigapaxos.properties` has two sets of entries respectively for "active" replica servers and "reconfigurator" servers. Every line in the former starts with the string <tt>active.</tt> followed by an alphanumeric string that is the name of that active server (e.g., <tt>100, 101 or 102</tt> below) followed by the separator '=' and a <tt>host:port</tt> address listening address for that server. Likewise, every line in the latter starts with the string <tt>reconfigurator.</tt>  followed by the separator and its <tt> host:port</tt> information
 
-The <tt>APPLICATION</tt> parameter below specifies which application we will be 
-using. The default is <tt>edu.umass.cs.reconfiguration.examples.noopsimple.NoopApp</tt>,
-so uncomment the <tt>APPLICATION</tt> line below (by removing the leading <tt>#</tt>) as 
-we will be using this simpler "non-reconfigurable" <tt>NoopPaxosApp</tt> application in 
-this first tutorial. A non-reconfigurable application's replicas can not be moved 
-around by gigapaxos, but a <tt>Reconfigurable</tt> application (such as <tt>NoopApp</tt>)
-replicas can.
+The <tt>APPLICATION</tt> parameter below specifies the name of the application, or equivalently the `Replicable` wrapper we will be using. The default is <tt>edu.umass.cs.reconfiguration.examples.noopsimple.NoopApp</tt>, so uncomment the <tt>APPLICATION</tt> line below (by removing the leading <tt>#</tt>) as we will be using this simpler <tt>NoopPaxosApp</tt> application in this first tutorial that is completely stateless.
 
     #APPLICATION=edu.umass.cs.gigapaxos.examples.noop.NoopPaxosApp
     
@@ -51,14 +45,7 @@ replicas can.
     reconfigurator.RC1=127.0.0.1:3101
     reconfigurator.RC2=127.0.0.1:3102
 
-At least one active server is needed to use gigapaxos. Three or more active 
-servers are needed in order to tolerate a single active server failure. 
-At least one reconfigurator is needed in order to be able to reconfigure RSMs
-on active servers, and three or more for tolerating reconfigurator server
-failures. Both actives and reconfigurators use consensus, so they need at 
-least 2f+1 replicas in order to make progress despite up to f failures. 
-Reconfigurators form the "control plane" of giagpaxos while actives form 
-the "data plane" that is responsible for executing client requests.
+At least one active server is needed to use gigapaxos. Three or more active servers are needed in order to tolerate a single active server failure. At least one reconfigurator is needed in order to be able to reconfigure RSMs on active servers, and three or more for tolerating reconfigurator server failures. Both actives and reconfigurators use consensus, so they need at least 2f+1 replicas in order to make progress despite up to f failures. Reconfigurators form the "control plane" of giagpaxos while actives form the application "service plane" that is responsible for executing client requests.
 
 For the single-machine, local test, except for setting
 <tt>APPLICATION</tt> to <tt>NoopPaxosApp</tt>, you can leave the
