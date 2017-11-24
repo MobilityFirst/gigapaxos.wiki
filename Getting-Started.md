@@ -20,16 +20,13 @@ batching of requests and Paxos messages significantly improves the throughput by
 
 API
 ---
-GigaPaxos has a simple <tt>Replicable</tt> wrapper API that any “black-box” application can implement 
-in order for GigaPaxos to automatically replicate and reconfigure it in accordance with its desired policies. 
-This API requires three methods to be implemented: 
+GigaPaxos has a simple <tt>Replicable</tt> wrapper API that any “black-box” application can implement in order for GigaPaxos to automatically replicate and reconfigure it in accordance with its desired policies. This API requires three methods to be implemented: 
 
     boolean execute(Request request) 
     String checkpoint(String name)
     boolean restore(String name, String state) 
 
-to respectively execute a request, obtain a state checkpoint, or 
-to roll back the state of a service named “name”. GigaPaxos ensures that applications 
+to respectively execute a request, obtain a state checkpoint, or to roll back the state of a service named `name`. GigaPaxos ensures that applications 
 implementing the Replicable interface are also automatically <tt>Reconfigurable</tt>, 
 i.e., their replica locations are automatically changed in accordance with an application-
 specified policy.
