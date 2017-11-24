@@ -33,7 +33,7 @@ Tutorial 1: Single-machine <tt>Replicable</tt> test-drive
 
 Using GigaPaxos requires a gigapaxos.properties file with the contraints described in [Configuration Properties](https://github.com/MobilityFirst/gigapaxos/wiki/Configuration-properties). The default gigapaxos.properties file `conf/gigapaxos.properties` has two sets of entries respectively for "active" replica servers and "reconfigurator" servers. Every line in the former starts with the string <tt>active.</tt> followed by an alphanumeric string that is the name of that active server (e.g., <tt>100, 101 or 102</tt> below) followed by the separator '=' and a <tt>host:port</tt> address listening address for that server. Likewise, every line in the latter starts with the string <tt>reconfigurator.</tt>  followed by the separator and its <tt> host:port</tt> information
 
-The <tt>APPLICATION</tt> parameter below specifies the name of the application, or equivalently the `Replicable` wrapper we will be using. The default is <tt>edu.umass.cs.reconfiguration.examples.noopsimple.NoopApp</tt>, so uncomment the <tt>APPLICATION</tt> line below (by removing the leading <tt>#</tt>) as we will be using this simpler <tt>NoopPaxosApp</tt> application in this first tutorial that is completely stateless.
+The <tt>APPLICATION</tt> parameter below specifies the name of the application, or equivalently the `Replicable` wrapper we will be using. The default is <tt>edu.umass.cs.reconfiguration.examples.noopsimple.NoopApp</tt>, so uncomment the <tt>APPLICATION</tt> line below (by removing the leading <tt>#</tt>) as we will be using this simpler stateless <tt>NoopPaxosApp</tt> application in this first tutorial.
 
     #APPLICATION=edu.umass.cs.gigapaxos.examples.noop.NoopPaxosApp
     
