@@ -96,7 +96,7 @@ so roughly a third of the requests will be lost with a single failure.
 Next, browse through the methods in <tt>NooPaxosAppClient</tt>'s parent 
 [PaxosClientAsync.java](<https://github.com/MobilityFirst/gigapaxos/blob/master/src/edu/umass/cs/gigapaxos/PaxosClientAsync.java>)
 and use one of the <tt>sendRequest</tt> methods therein to direct all requests 
-to a specific active server and verify that all requests (almost always) succeed 
+to a specific active server and verify that all requests succeed 
 despite a single active failure. You can also verify that with two failures, no
 requests will succeed.
 
