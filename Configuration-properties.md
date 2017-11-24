@@ -1,5 +1,5 @@
 ### Overview
-gigapaxos needs a configuration properties file with the default name `gigapaxos.properties` in the current directory or at a non-default location specified as a system property using `-DgigapaxosConfig=`. 
+gigapaxos servers or clients need a configuration properties file with the default name `gigapaxos.properties` in the current directory, which can be changed to a non-default value by specifying it as a system property using `-DgigapaxosConfig=`. If the command-line startup scripts `gpServer.sh` or `gpClient.sh` are being used, they expect the default properties file at `../conf/gigapaxos.properties` relative to the location of the script.
 
 The gigapaxos properties file minimally consists of a set of active replicas and reconfigurators and their socket addresses. Here is an example:
 ```
