@@ -37,9 +37,9 @@ The <tt>APPLICATION</tt> parameter below specifies the name of the application, 
 
     #APPLICATION=edu.umass.cs.gigapaxos.examples.noop.NoopPaxosApp
     
-    active.100=127.0.0.1:2000
-    active.101=127.0.0.1:2001
-    active.102=127.0.0.1:2002
+    active.AR0=127.0.0.1:2000
+    active.AR1=127.0.0.1:2001
+    active.AR2=127.0.0.1:2002
 
     reconfigurator.RC0=127.0.0.1:3100
     reconfigurator.RC1=127.0.0.1:3101
@@ -64,7 +64,7 @@ on those ports, you will see errors in the log file (<tt> /tmp/gigapaxos.log
     ./bin/gpServer.sh stop all
 
 To start or stop a specific active or reconfigurator, replace <tt>all</tt> 
-above with the name of an active (e.g., <tt>100</tt>) or reconfigurator 
+above with the name of an active (e.g., <tt>AR0</tt>) or reconfigurator 
 (e.g., <tt>RC1</tt>) above.
 
 Wait until you see </tt>all servers ready</tt> on the console before 
@@ -91,7 +91,7 @@ course not get responses. The <tt>sendRequest</tt> method in
 <tt>NoopPaxosAppClient</tt> by default sends each request to a random replica, 
 so roughly a third of the requests will be lost with a single failure. 
 
-    bin/gpServer.sh stop 101
+    bin/gpServer.sh stop AR1
 
 Next, browse through the methods in <tt>NooPaxosAppClient</tt>'s parent 
 [PaxosClientAsync.java](<https://github.com/MobilityFirst/gigapaxos/blob/master/src/edu/umass/cs/gigapaxos/PaxosClientAsync.java>)
