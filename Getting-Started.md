@@ -28,7 +28,7 @@ GigaPaxos has a simple <tt>Replicable</tt> wrapper API that can be written for a
 
 to respectively execute a request, obtain a state checkpoint, or to roll back the state of a service named `name`. GigaPaxos ensures that applications implementing the Replicable interface are also automatically reconfigurable, i.e., their replica locations are automatically changed in accordance with an application-specified policy. GigaPaxos only requires the `Replicable` wrapper to be written in Java; the application itself may be in any language. GigaPaxos works with unmodified legacy applications even if the application was originally developed as a standalone application without any fault-tolerance, consistency, or replica-coordination mechanisms.
 
-Tutorial 1: Single-machine <tt>Replicable</tt> test-drive: Stateless
+Tutorial 1: Localhost <tt>Replicable</tt> test-drive: Stateless
 --------------------------------------------------------------------
 
 In this tutorial, we will learn how to use GigaPaxos' Replicable API on a single physical machine by creating virtual application server replicas listening on different ports on the loopback interface.
@@ -93,7 +93,7 @@ to a specific active replica.
 2. Verify that all requests succeed despite a single active failure if requests are sent to an alive server. 
 3. Verify that with two active failures, no requests succeed.
 
-Tutorial 2: Single-machine <tt>Replicable</tt> test-drive: Stateful
+Tutorial 2: Localhost <tt>Replicable</tt> test-drive: Stateful
 -------------------------------------------------------------------
 
 Stateless applications (like `NoopPaxosApp` above) are generally not good candidates for employing RSM-based fault tolerance, so we will next walk through a stateful application and make it `Replicable`. This toy application called `StatefulAdderApp` expects incoming requests to contain an integer and the service itself maintains a single variable, total, that is the sum of the integers in all executed requests and returns this total in response to each executed request.
@@ -110,7 +110,7 @@ The client above sends a random integer in each request. Note that a request wit
 2. Restart the stopped server; modify the client to send a read request to that server; and verify that it returns the same total as that most recently returned by the other two servers.
 
 
-Tutorial 3: Single-machine <tt>Replicable</tt> test-drive: Flexible request types
+Tutorial 3: Localhost <tt>Replicable</tt> test-drive: Flexible request types
 ---------------------------------------------------------------------------------
 
 The above examples required the application to serialize all requests into strings and enforced linearizability by requiring every request to be coordinated by the RSM. Applications may often require only some types of requests to be linearized  via replica coordination while allowing others to be executed locally or through some other application-specific replica coordination mechanism. The example in this tutorial, `LinWritesLocReads` is similar in spirit to `StatefulAdderApp` above but enforces a total order only on write operations while allowing replicas to serve reads locally.
@@ -126,21 +126,17 @@ Run the `LinWritesLocReads` servers and `LinWritesLocReadsClient` client as foll
 In order to support multiple request types in this example, we used a class `SimpleAppRequest` with two request types `COORDINATED_WRITE` and `LOCAL_READ` (refer source here: [SimpleAppRequest.java](<https://github.com/MobilityFirst/gigapaxos/blob/master/src/edu/umass/cs/reconfiguration/examples/linwrites/SimpleAppRequest.java>)). The method `getRequestTypes` in the `Replicable` application `LinWritesLocReadsApp` tells GigaPaxos what request types the application expects. The method `needsCoordination()` in the `ReplicableRequest` interface implemented by `SimpleAppRequest` tells GigaPaxos whether the request should or should not be coordinated.
 
 
-Tutorial 4: Single-machine <tt>Reconfigurable</tt> test-drive
+Tutorial 4: Localhost <tt>Reconfigurable</tt> test-drive
 -------------------------------------------------------------
 
-In this tutorial, we will exercise GigaPaxos' abilities to create many different RSMs on the fly as well as to reconfigure them as desired. For this tutorial, we will use the default `conf/gigapaxos.properties` configuration file that runs an app called `NoopApp`.
+In this tutorial, we will exercise GigaPaxos' abilities to create many different RSMs on the fly as well as to reconfigure them as desired. 
 
-    #APPLICATION=edu.umass.cs.gigapaxos.examples.noop.NoopPaxosApp  
-    #APPLICATION=edu.umass.cs.reconfiguration.examples.noopsimple.NoopApp # default
+For this tutorial, we will use the default `conf/gigapaxos.properties` configuration file that runs a default application called `NoopApp`. If you changed the `APPLICATION` or made any other changes to the default `conf/gigapaxos.properties` in previous tutorials, you need to undo them (or restore the file from `conf/examples/noop.properties`). If so, it is best to use a fresh gigapaxos install as the `APPLICATION` can not be changed midway in an existing gigapaxos directory; doing so will lead to errors as gigapaxos will try to feed requests to the application that the application will fail to parse. Alternatively, you can first wipe out all logs as follows:
 
-Note: It is important to use a fresh gigapaxos install as the
-<tt>APPLICATION</tt> can not be changed midway in an existing
-gigapaxos directory; doing so will lead to errors as gigapaxos will
-try to feed requests to the application that the application will fail
-to parse. An alternative to a fresh install is to remove all gigapaxos
-logs as follows from their default locations (or from their
-non-default locations if you changed them in gigapaxos.properties):
+    bin/gpServer.sh clear all
+
+Or you can manually remove logs as follows from their default location (or from their
+non-default locations if you set `GIGAPAXOS_DATA_DIR` in gigapaxos.properties):
 
     rm -rf ./paxos_logs ./reconfiguration_DB
 
