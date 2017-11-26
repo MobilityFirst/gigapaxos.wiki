@@ -121,10 +121,10 @@ The above examples required the application to serialize all requests into strin
 
 To this end, we have to move away from the simpler PaxosClientAsync client we used above and instead use the more flexible `ReconfigurableAppClientAsync` that supports multiple request types and a number of other developer-friendly mechanisms. 
 
-Run the `LinWritesLocReads` server and client as follows:
+Run the `LinWritesLocReads` servers and `LinWritesLocReadsClient` client as follows:
 ```
     bin/gpServer.sh -DgigapaxosConfig=conf/examples/linwrites.properties restart all
-    bin/gpClient.sh -DgigapaxosConfig=conf/examples/linwrites.properties
+    bin/gpClient.sh -DgigapaxosConfig=conf/examples/linwrites.properties edu.umass.cs.reconfiguration.examples.linwrites.LinWritesLocReadsAppClient
 ```
 
 In order to support multiple request types in this example, we used a class `SimpleAppRequest` with two request types `COORDINATED_WRITE` and `LOCAL_READ` (refer source here: [SimpleAppRequest.java](<https://github.com/MobilityFirst/gigapaxos/blob/master/src/edu/umass/cs/reconfiguration/examples/linwrites/SimpleAppRequest.java>)). The method `getRequestTypes` in the `Replicable` application `LinWritesLocReadsApp` tells GigaPaxos what request types the application expects. The method `needsCoordination()` in the `ReplicableRequest` interface implemented by `SimpleAppRequest` tells GigaPaxos whether the request should or should not be coordinated.
