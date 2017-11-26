@@ -57,24 +57,20 @@ reconfigurators at all.
 
 Run the servers as follows from the top-level directory:
     
-    ./bin/gpServer.sh start all
+    bin/gpServer.sh start all
 
-If any actives or reconfigurators or other servers are already listening
-on those ports, you will see errors in the log file (<tt> /tmp/gigapaxos.log
-</tt>) by default). To make sure that no servers are already running, do
+If any actives or reconfigurators or other servers are already listening on those ports, you will see errors in the log file (<tt> /tmp/gigapaxos.log </tt>) by default). To make sure that no servers are already running, do
 
-    ./bin/gpServer.sh stop all
+    bin/gpServer.sh stop all
 
-To start or stop a specific active or reconfigurator, replace <tt>all</tt> 
-above with the name of an active (e.g., <tt>AR0</tt>) or reconfigurator 
-(e.g., <tt>RC1</tt>) above.
+To start or stop a specific active or reconfigurator, replace <tt>all</tt> above with the name of an active (e.g., <tt>AR0</tt>) or reconfigurator (e.g., <tt>RC1</tt>) above. To stop and restart a running server, use the `restart` option. Running `gpServer.sh` without any options displays a manual of supported options.
 
 Wait until you see </tt>all servers ready</tt> on the console before 
 starting any clients.
 
 Then, start the default client as follows from the top-level directory:
 
-    ./bin/gpClient.sh
+    bin/gpClient.sh
 
 The client will by default use <tt>NoopPaxosAppClient</tt> if the application is <tt>NoopPaxosApp</tt>, and will use <tt>NoopAppClient</tt> if the application is the default <tt>NoopApp</tt>. As we are using the former app in this tutorial, running the above script will launch <tt>NoopPaxosAppClient</tt>.
 
@@ -95,18 +91,27 @@ so roughly a third of the requests will be lost with a single failure.
 
     bin/gpServer.sh stop AR1
 
-Next, browse through the methods in <tt>NooPaxosAppClient</tt>'s parent 
-[PaxosClientAsync.java](<https://github.com/MobilityFirst/gigapaxos/blob/master/src/edu/umass/cs/gigapaxos/PaxosClientAsync.java>)
-and use one of the <tt>sendRequest</tt> methods therein to direct all requests 
-to a specific active server and verify that all requests succeed 
-despite a single active failure. You can also verify that with two failures, no
-requests will succeed.
+Next, do the following by yourself:
+1. Browse through the methods in <tt>NooPaxosAppClient</tt>'s parent [PaxosClientAsync.java](<https://github.com/MobilityFirst/gigapaxos/blob/master/src/edu/umass/cs/gigapaxos/PaxosClientAsync.java>) and use one of the <tt>sendRequest</tt> methods therein to direct all requests 
+to a specific active server. 
+2. Verify that all requests succeed despite a single active failure if requests are sent to an alive server. 
+3. Verify that with two failures, no requests succeed.
 
 Tutorial 2: Single-machine <tt>Replicable</tt> test-drive: Stateful
 -------------------------------------------------------------------
 
-Stateless applications (like `NoopPaxosApp` above) are generally not good candidates for employing RSM-based fault tolerance, so we will next walk through a stateful application and make it `Replicable`.
+Stateless applications (like `NoopPaxosApp` above) are generally not good candidates for employing RSM-based fault tolerance, so we will next walk through a stateful application and make it `Replicable`. This toy application called `StatefulAdderApp` expects incoming requests to contain an integer and the service itself maintains a single variable, total, that is the sum of the integers in all executed requests and returns this total in response to each executed request.
 
+The configuration properties file used in this example is `conf/examples/adder.properties` and, as above, we continue to run all active replica servers on a single physical machine. Start the servers and, after the servers are ready, start the client as follows:
+
+```
+    bin/gpServer.sh -DgigapaxosConfig=conf/examples/adder.properties restart all
+    bin/gpClient.sh -DgigapaxosConfig=conf/examples/adder.properties edu.umass.cs.gigapaxos.examples.adder.StatefulAdderAppClient
+```
+
+The client above sends a random integer in each request. Note that a request with the value 0 is implicitly a read request for the current total. Next, do the following by yourself:
+1. Change the client to send all requests to a single server; stop one of the other servers; and verify that all requests continue to succeed.
+2. Restart the stopped server; modify the client to send a read request to that server; and verify that it returns the same total as that most recently returned by the other two servers.
 
 Tutorial 3: Single-machine <tt>Reconfigurable</tt> test-drive
 -------------------------------------------------------------
