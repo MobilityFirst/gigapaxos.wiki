@@ -33,19 +33,19 @@ Tutorial 1: Single-machine <tt>Replicable</tt> test-drive: Stateless
 
 In this tutorial, we will learn how to use GigaPaxos' Replicable API on a single physical machine by creating virtual application server replicas listening on different ports on the loopback interface.
 
-Using GigaPaxos requires a gigapaxos.properties file with the contraints described in [Configuration Properties](https://github.com/MobilityFirst/gigapaxos/wiki/Configuration-properties). The default gigapaxos.properties file `conf/gigapaxos.properties` has two sets of entries respectively for "active" replica servers and "reconfigurator" servers. Every line in the former starts with the string <tt>active.</tt> followed by an alphanumeric string that is the name of that active server (e.g., <tt>AR0, AR1 or AR2</tt> below) followed by the separator '=' and a <tt>host:port</tt> address listening address for that server. Likewise, every line in the latter starts with the string <tt>reconfigurator.</tt>  followed by the separator and its <tt> host:port</tt> information
+Using GigaPaxos requires a gigapaxos.properties file with the contraints described in [Configuration Properties](https://github.com/MobilityFirst/gigapaxos/wiki/Configuration-properties). The default gigapaxos.properties file `conf/gigapaxos.properties` has two sets of entries respectively for "active" replica servers and "reconfigurator" servers. Every line in the former starts with the string <tt>active.</tt> followed by an alphanumeric string that is the name of that active server (e.g., <tt>NoopPaxosAR0, NoopPaxosAR1 or NoopPaxosAR2</tt> below) followed by the separator '=' and a <tt>host:port</tt> address listening address for that server. Likewise, every line in the latter starts with the string <tt>reconfigurator.</tt>  followed by the separator and its <tt> host:port</tt> information
 
 The <tt>APPLICATION</tt> parameter below specifies the name of the application, or equivalently the `Replicable` wrapper we will be using. The default is <tt>edu.umass.cs.reconfiguration.examples.noopsimple.NoopApp</tt>, so uncomment the <tt>APPLICATION</tt> line below (by removing the leading <tt>#</tt>) as we will be using this simpler stateless <tt>NoopPaxosApp</tt> application in this first tutorial.
 
     #APPLICATION=edu.umass.cs.gigapaxos.examples.noop.NoopPaxosApp
     
-    active.AR0=127.0.0.1:2000
-    active.AR1=127.0.0.1:2001
-    active.AR2=127.0.0.1:2002
+    active.NoopPaxosAR0=127.0.0.1:2000
+    active.NoopPaxosAR1=127.0.0.1:2001
+    active.NoopPaxosAR2=127.0.0.1:2002
 
-    reconfigurator.RC0=127.0.0.1:3100
-    reconfigurator.RC1=127.0.0.1:3101
-    reconfigurator.RC2=127.0.0.1:3102
+    reconfigurator.NoopPaxosRC0=127.0.0.1:3100
+    reconfigurator.NoopPaxosRC1=127.0.0.1:3101
+    reconfigurator.NoopPaxosRC2=127.0.0.1:3102
 
 At least one active server is needed to use gigapaxos. Three or more active servers are needed in order to tolerate a single active server failure. At least one reconfigurator is needed in order to be able to reconfigure RSMs on active servers, and three or more for tolerating reconfigurator server failures. Both actives and reconfigurators use consensus, so they need at least 2f+1 replicas in order to make progress despite up to f failures. Reconfigurators form the "control plane" of giagpaxos while actives form the application "service plane" that is responsible for executing client requests.
 
@@ -63,7 +63,7 @@ If any actives or reconfigurators or other servers are already listening on thos
 
     bin/gpServer.sh stop all
 
-To start or stop a specific active or reconfigurator, replace <tt>all</tt> above with the name of an active (e.g., <tt>AR0</tt>) or reconfigurator (e.g., <tt>RC1</tt>) above. To stop and restart a running server, use the `restart` option. Running `gpServer.sh` without any options displays a manual of supported options.
+To start or stop a specific active or reconfigurator, replace <tt>all</tt> above with the name of an active (e.g., <tt>NoopPaxosAR0</tt>) or reconfigurator (e.g., <tt>NoopPaxosRC1</tt>) above. To stop and restart a running server, use the `restart` option. Running `gpServer.sh` without any options displays a manual of supported options.
 
 Wait until you see </tt>all servers ready</tt> on the console before 
 starting any clients.
@@ -89,7 +89,7 @@ course not get responses. The <tt>sendRequest</tt> method in
 <tt>NoopPaxosAppClient</tt> by default sends each request to a random replica, 
 so roughly a third of the requests will be lost with a single failure. 
 
-    bin/gpServer.sh stop AR1
+    bin/gpServer.sh stop NoopPaxosAR1
 
 Next, do the following by yourself:
 1. Browse the methods in <tt>NooPaxosAppClient</tt>'s parent [PaxosClientAsync.java](<https://github.com/MobilityFirst/gigapaxos/blob/master/src/edu/umass/cs/gigapaxos/PaxosClientAsync.java>) and use one of the <tt>sendRequest</tt> methods therein to direct all requests 
@@ -129,13 +129,11 @@ Run the `LinWritesLocReads` servers and `LinWritesLocReadsClient` client as foll
 
 In order to support multiple request types in this example, we used a class `SimpleAppRequest` with two request types `COORDINATED_WRITE` and `LOCAL_READ` (refer source here: [SimpleAppRequest.java](<https://github.com/MobilityFirst/gigapaxos/blob/master/src/edu/umass/cs/reconfiguration/examples/linwrites/SimpleAppRequest.java>)). The method `getRequestTypes` in the `Replicable` application `LinWritesLocReadsApp` tells GigaPaxos what request types the application expects. The method `needsCoordination()` in the `ReplicableRequest` interface implemented by `SimpleAppRequest` tells GigaPaxos whether the request should or should not be coordinated.
 
+
 Tutorial 4: Single-machine <tt>Reconfigurable</tt> test-drive
 -------------------------------------------------------------
 
-For this test, we will use a fresh gigapaxos install and set
-<tt>APPLICATION</tt> to the default <tt>NoopApp</tt> by simply
-re-commenting that line as in the default gigapaxos.properties file as
-shown below.
+In this tutorial, we will exercise GigaPaxos' abilities to create many different RSMs on the fly as well as to reconfigure them as desired. For this tutorial, we will use the default `conf/gigapaxos.properties` configuration file that runs an app called `NoopApp`.
 
     #APPLICATION=edu.umass.cs.gigapaxos.examples.noop.NoopPaxosApp  
     #APPLICATION=edu.umass.cs.reconfiguration.examples.noopsimple.NoopApp # default
