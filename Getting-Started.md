@@ -33,19 +33,19 @@ Tutorial 1: Single-machine <tt>Replicable</tt> test-drive: Stateless
 
 In this tutorial, we will learn how to use GigaPaxos' Replicable API on a single physical machine by creating virtual application server replicas listening on different ports on the loopback interface.
 
-Using GigaPaxos requires a gigapaxos.properties file with the contraints described in [Configuration Properties](https://github.com/MobilityFirst/gigapaxos/wiki/Configuration-properties). The default gigapaxos.properties file `conf/gigapaxos.properties` has two sets of entries respectively for "active" replica servers and "reconfigurator" servers. Every line in the former starts with the string <tt>active.</tt> followed by an alphanumeric string that is the name of that active server (e.g., <tt>NoopPaxosAR0, NoopPaxosAR1 or NoopPaxosAR2</tt> below) followed by the separator '=' and a <tt>host:port</tt> address listening address for that server. Likewise, every line in the latter starts with the string <tt>reconfigurator.</tt>  followed by the separator and its <tt> host:port</tt> information
+Using GigaPaxos requires a gigapaxos.properties file with the contraints described in [Configuration Properties](https://github.com/MobilityFirst/gigapaxos/wiki/Configuration-properties). The default gigapaxos.properties file `conf/gigapaxos.properties` has two sets of entries respectively for "active" replica servers and "reconfigurator" servers. Every line in the former starts with the string <tt>active.</tt> followed by an alphanumeric string that is the name of that active server (e.g., <tt>AR0, AR1, or AR2</tt> below) followed by the separator '=' and a <tt>host:port</tt> address listening address for that server. Likewise, every line in the latter starts with the string <tt>reconfigurator.</tt>  followed by the separator and its <tt> host:port</tt> information
 
 The <tt>APPLICATION</tt> parameter below specifies the name of the application, or equivalently the `Replicable` wrapper we will be using. The default is <tt>edu.umass.cs.reconfiguration.examples.noopsimple.NoopApp</tt>, so uncomment the <tt>APPLICATION</tt> line below (by removing the leading <tt>#</tt> if needed) as we will be using this simpler stateless <tt>NoopPaxosApp</tt> application in this first tutorial.
 
     #APPLICATION=edu.umass.cs.gigapaxos.examples.noop.NoopPaxosApp
     
-    active.NoopPaxosAR0=127.0.0.1:2000
-    active.NoopPaxosAR1=127.0.0.1:2001
-    active.NoopPaxosAR2=127.0.0.1:2002
+    active.AR0=127.0.0.1:2000
+    active.AR1=127.0.0.1:2001
+    active.AR2=127.0.0.1:2002
 
-    reconfigurator.NoopPaxosRC0=127.0.0.1:3100
-    reconfigurator.NoopPaxosRC1=127.0.0.1:3101
-    reconfigurator.NoopPaxosRC2=127.0.0.1:3102
+    reconfigurator.RC0=127.0.0.1:3100
+    reconfigurator.RC1=127.0.0.1:3101
+    reconfigurator.RC2=127.0.0.1:3102
 
 At least one active server is needed to use gigapaxos. Three or more active servers are needed in order to tolerate a single active server failure. At least one reconfigurator is needed in order to be able to reconfigure RSMs on active servers, and three or more for tolerating reconfigurator server failures. Both actives and reconfigurators use consensus, so they need at least 2f+1 replicas in order to make progress despite up to f failures. Reconfigurators form the "control plane" of giagpaxos while actives form the application "service plane" that is responsible for executing client requests.
 
