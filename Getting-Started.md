@@ -113,7 +113,23 @@ The client above sends a random integer in each request. Note that a request wit
 1. Change the client to send all requests to a single server; stop one of the other servers; and verify that all requests continue to succeed.
 2. Restart the stopped server; modify the client to send a read request to that server; and verify that it returns the same total as that most recently returned by the other two servers.
 
-Tutorial 3: Single-machine <tt>Reconfigurable</tt> test-drive
+
+Tutorial 3: Single-machine <tt>Replicable</tt> test-drive: Flexible request types
+---------------------------------------------------------------------------------
+
+The above examples required the application to serialize all requests into strings and enforced linearizability by requiring every request to be coordinated by the RSM. Applications may often require only some types of requests to be linearized  via replica coordination while allowing others to be executed locally or through some other application-specific replica coordination mechanism. The example in this tutorial, `LinWritesLocReads` is similar in spirit to `StatefulAdderApp` above but enforces a total order only on write operations while allowing replicas to serve reads locally.
+
+To this end, we have to move away from the simpler PaxosClientAsync client we used above and instead use the more flexible `ReconfigurableAppClientAsync` that supports multiple request types and a number of other developer-friendly mechanisms. 
+
+Run the `LinWritesLocReads` server and client as follows:
+```
+    bin/gpServer.sh -DgigapaxosConfig=conf/examples/linwrites.properties restart all
+    bin/gpClient.sh -DgigapaxosConfig=conf/examples/linwrites.properties
+```
+
+In order to support multiple request types in this example, we used a class `SimpleAppRequest` with two request types `COORDINATED_WRITE` and `LOCAL_READ` (refer source here: [SimpleAppRequest.java](<https://github.com/MobilityFirst/gigapaxos/blob/master/src/edu/umass/cs/reconfiguration/examples/linwrites/SimpleAppRequest.java>)). The method `getRequestTypes` in the `Replicable` application `LinWritesLocReadsApp` tells GigaPaxos what request types the application expects. The method `needsCoordination()` in the `ReplicableRequest` interface implemented by `SimpleAppRequest` tells GigaPaxos whether the request should or should not be coordinated.
+
+Tutorial 4: Single-machine <tt>Reconfigurable</tt> test-drive
 -------------------------------------------------------------
 
 For this test, we will use a fresh gigapaxos install and set
