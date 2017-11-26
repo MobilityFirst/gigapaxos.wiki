@@ -95,7 +95,7 @@ Next, do the following by yourself:
 1. Browse the methods in <tt>NooPaxosAppClient</tt>'s parent [PaxosClientAsync.java](<https://github.com/MobilityFirst/gigapaxos/blob/master/src/edu/umass/cs/gigapaxos/PaxosClientAsync.java>) and use one of the <tt>sendRequest</tt> methods therein to direct all requests 
 to a specific active replica. 
 2. Verify that all requests succeed despite a single active failure if requests are sent to an alive server. 
-3. Verify that with two failures, no requests succeed.
+3. Verify that with two active failures, no requests succeed.
 
 Tutorial 2: Single-machine <tt>Replicable</tt> test-drive: Stateful
 -------------------------------------------------------------------
