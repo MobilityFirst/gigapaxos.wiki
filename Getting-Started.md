@@ -63,7 +63,7 @@ If any actives or reconfigurators or other servers are already listening on thos
 
     bin/gpServer.sh stop all
 
-To start or stop a specific active or reconfigurator, replace <tt>all</tt> above with the name of an active (e.g., <tt>NoopPaxosAR0</tt>) or reconfigurator (e.g., <tt>NoopPaxosRC1</tt>) above. To stop and restart a running server, use the `restart` option. Running `gpServer.sh` without any options displays a manual of supported options.
+To start or stop a specific active or reconfigurator, replace <tt>all</tt> above with the name of an active (e.g., <tt>AR0</tt>) or reconfigurator (e.g., <tt>NoopPaxosRC1</tt>) above. To stop and restart a running server, use the `restart` option. Running `gpServer.sh` without any options displays a manual of supported options.
 
 Wait until you see </tt>all servers ready</tt> on the console before 
 starting any clients.
@@ -89,7 +89,7 @@ course not get responses. The <tt>sendRequest</tt> method in
 <tt>NoopPaxosAppClient</tt> by default sends each request to a random replica, 
 so roughly a third of the requests will be lost with a single failure. 
 
-    bin/gpServer.sh stop NoopPaxosAR1
+    bin/gpServer.sh stop AR1
 
 Next, do the following by yourself:
 1. Browse the methods in <tt>NooPaxosAppClient</tt>'s parent [PaxosClientAsync.java](<https://github.com/MobilityFirst/gigapaxos/blob/master/src/edu/umass/cs/gigapaxos/PaxosClientAsync.java>) and use one of the <tt>sendRequest</tt> methods therein to direct all requests 
