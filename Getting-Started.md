@@ -49,11 +49,7 @@ The <tt>APPLICATION</tt> parameter below specifies the name of the application, 
 
 At least one active server is needed to use gigapaxos. Three or more active servers are needed in order to tolerate a single active server failure. At least one reconfigurator is needed in order to be able to reconfigure RSMs on active servers, and three or more for tolerating reconfigurator server failures. Both actives and reconfigurators use consensus, so they need at least 2f+1 replicas in order to make progress despite up to f failures. Reconfigurators form the "control plane" of giagpaxos while actives form the application "service plane" that is responsible for executing client requests.
 
-For the single-machine, local test, except for setting
-<tt>APPLICATION</tt> to <tt>NoopPaxosApp</tt>, you can leave the
-default gigapaxos.properties file as above unchanged with 3 actives
-and 3 reconfigurators even though we won't really be using the
-reconfigurators at all. 
+For the single-machine local test, except for setting <tt>APPLICATION</tt> to <tt>NoopPaxosApp</tt>, you can leave the default gigapaxos.properties file as above unchanged with 3 actives and 3 reconfigurators even though we won't really be using the reconfigurators at all. 
 
 Run the servers as follows from the top-level directory:
     
