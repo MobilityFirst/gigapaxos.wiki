@@ -291,7 +291,7 @@ is true (as is the case for <tt>AppRequest</tt> by default).
 Verify that you can create, send application requests to, and delete a
 new service using the methods above. 
 
-A list of all relevant classes for Tutorial 2 mentioned above is
+A list of all relevant classes for Tutorial 4 above is
 listed below for convenience:
 
 [NoopAppClient.java](<https://github.com/MobilityFirst/gigapaxos/blob/master/src/edu/umass/cs/reconfiguration/examples/NoopAppClient.java>)
