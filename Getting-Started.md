@@ -20,7 +20,7 @@ batching of requests and Paxos messages significantly improves the throughput by
 
 Replicable API
 ---
-GigaPaxos has a simple <tt>Replicable</tt> wrapper API that can be written for any "black-box" application in order for GigaPaxos to automatically replicate and reconfigure it in accordance with an application-specified policy. This API requires three methods to be implemented: 
+GigaPaxos has a simple <tt>Replicable</tt> wrapper API ([Replicable.java](<https://github.com/MobilityFirst/gigapaxos/blob/master/src/edu/umass/cs/gigapaxos/interfaces/Replicable.java>)) that can be written for any "black-box" application in order for GigaPaxos to automatically replicate and reconfigure it in accordance with an application-specified policy. This API requires three methods to be implemented: 
 
     boolean execute(Request request) 
     String checkpoint(String name)
