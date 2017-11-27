@@ -96,7 +96,7 @@ to a specific active replica.
 Tutorial 2: Localhost <tt>Replicable</tt> test-drive: Stateful
 -------------------------------------------------------------------
 
-Stateless applications (like `NoopPaxosApp` above) are generally not good candidates for employing RSM-based fault tolerance, so we will next walk through a stateful application and make it `Replicable`. This toy application called `StatefulAdderApp` expects incoming requests to contain an integer and the service itself maintains a single variable, total, that is the sum of the integers in all executed requests and returns this total in response to each executed request.
+Stateless applications (like `NoopPaxosApp` above) are generally not good candidates for employing RSM-based fault tolerance, so we will next walk through a stateful application and make it `Replicable`. This toy application called `StatefulAdderApp` ([StatefulAdderApp.java](<https://github.com/MobilityFirst/gigapaxos/blob/master/src/edu/umass/cs/gigapaxos/examples/adder/StatefulAdderApp.java>)) expects incoming requests to contain an integer and the service itself maintains a single variable, total, that is the sum of the integers in all executed requests and returns this total in response to each executed request.
 
 The configuration properties file used in this example is `conf/examples/adder.properties` and, as above, we continue to run all active replica servers on a single physical machine. Start the servers and, after the servers are ready, start the client as follows:
 
@@ -105,7 +105,7 @@ The configuration properties file used in this example is `conf/examples/adder.p
     bin/gpClient.sh -DgigapaxosConfig=conf/examples/adder.properties edu.umass.cs.gigapaxos.examples.adder.StatefulAdderAppClient
 ```
 
-The client above sends a random integer in each request. Note that a request with the value 0 is implicitly a read request for the current total. Next, do the following by yourself:
+The client `StatefulAdderAppClient` ([StatefulAdderAppClient.java](<https://github.com/MobilityFirst/gigapaxos/blob/master/src/edu/umass/cs/gigapaxos/examples/adder/StatefulAdderAppClient.java>)) above sends a random integer in each request. Note that a request with the value 0 is implicitly a read request for the current total. Next, do the following by yourself:
 1. Change the client to send all requests to a single server; stop one of the other servers; and verify that all requests continue to succeed.
 2. Restart the stopped server; modify the client to send a read request to that server; and verify that it returns the same total as that most recently returned by the other two servers.
 
