@@ -113,11 +113,11 @@ The client above sends a random integer in each request. Note that a request wit
 Tutorial 3: Localhost <tt>Replicable</tt> test-drive: Flexible request types
 ---------------------------------------------------------------------------------
 
-The above examples required the application to serialize all requests into strings and enforced linearizability by requiring every request to be coordinated by the RSM. Applications may often require only some types of requests to be linearized  via replica coordination while allowing others to be executed locally or through some other application-specific replica coordination mechanism. The example in this tutorial, `LinWritesLocReads` is similar in spirit to `StatefulAdderApp` above but enforces a total order only on write operations while allowing replicas to serve reads locally.
+The above examples required the application to serialize all requests into strings and enforced linearizability by requiring every request to be coordinated by the RSM. Applications may often require only some types of requests to be linearized  via replica coordination while allowing others to be executed locally or through some other application-specific replica coordination mechanism. The example in this tutorial, `LinWritesLocReadsApp` ([LinWritesLocReadsApp.java](<https://github.com/MobilityFirst/gigapaxos/blob/master/src/edu/umass/cs/reconfiguration/examples/linwrites/LinWritesLocReadsApp.java>)) is similar in spirit to `StatefulAdderApp` above but enforces a total order only on write operations while allowing replicas to serve reads locally.
 
-To this end, we have to move away from the simpler PaxosClientAsync client we used above and instead use the more flexible `ReconfigurableAppClientAsync` that supports multiple request types and a number of other developer-friendly mechanisms. 
+To this end, we have to move away from the simpler PaxosClientAsync client we used above and instead extend the more flexible `ReconfigurableAppClientAsync` in the corresponding client `LinWritesLocReadsApp` ([LinWritesLocReadsAppClient.java](<https://github.com/MobilityFirst/gigapaxos/blob/master/src/edu/umass/cs/reconfiguration/examples/linwrites/LinWritesLocReadsAppClient.java>)) that supports multiple request types and a number of other developer-friendly mechanisms. 
 
-Run the `LinWritesLocReads` servers and `LinWritesLocReadsClient` client as follows:
+Run the `LinWritesLocReadsApp` servers and `LinWritesLocReadsClient` client as follows:
 ```
     bin/gpServer.sh -DgigapaxosConfig=conf/examples/linwrites.properties restart all
     bin/gpClient.sh -DgigapaxosConfig=conf/examples/linwrites.properties edu.umass.cs.reconfiguration.examples.linwrites.LinWritesLocReadsAppClient
