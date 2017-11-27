@@ -125,6 +125,10 @@ Run the `LinWritesLocReads` servers and `LinWritesLocReadsClient` client as foll
 
 In order to support multiple request types in this example, we used a class `SimpleAppRequest` with two request types `COORDINATED_WRITE` and `LOCAL_READ` (refer source here: [SimpleAppRequest.java](<https://github.com/MobilityFirst/gigapaxos/blob/master/src/edu/umass/cs/reconfiguration/examples/linwrites/SimpleAppRequest.java>)). The method `getRequestTypes` in the `Replicable` application `LinWritesLocReadsApp` tells GigaPaxos what request types the application expects. The method `needsCoordination()` in the `ReplicableRequest` interface implemented by `SimpleAppRequest` tells GigaPaxos whether the request should or should not be coordinated.
 
+Next, do the following by yourself:
+1. Verify first that local reads above are faster than coordinated writes, and then change `SimpleAppRequest` to make reads also coordinated and verify that reads become as slow as writes.
+2. Stop one active server, say, `AR1`; run the provided `LinWritesLocReadsAppClient` client again; start back `AR1`; and use a modified version of `LinWritesLocReadsAppClient` to send a single read request to `AR1`. Does that read request see the result of the most recent write coordinated by the other two servers while it was stopped? Explain your observation.
+
 
 Tutorial 4: Localhost <tt>Reconfigurable</tt> test-drive
 -------------------------------------------------------------
